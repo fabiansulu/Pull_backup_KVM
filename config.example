@@ -1,0 +1,107 @@
+# Configuration exemple pour KVM Backup Manager
+# Copiez ce fichier et adaptez selon votre environnement
+
+# =============================================================================
+# CONFIGURATION SERVEUR
+# =============================================================================
+
+# Répertoires
+BACKUP_DIR="/backup/kvm"                    # Répertoire des sauvegardes
+SCRIPT_PATH="/opt/backup/full_pullbackup_kvm.sh"  # Script de sauvegarde
+LOG_FILE="/var/log/kvm_backup.log"         # Fichier de logs
+
+# Interface web
+WEB_HOST="0.0.0.0"                         # Interface d'écoute (0.0.0.0 = toutes)
+WEB_PORT="8080"                            # Port web
+DEBUG="false"                              # Mode debug (true/false)
+
+# Utilisateur de service
+SERVICE_USER="backup"                      # Utilisateur pour le service
+
+# =============================================================================
+# CONFIGURATION SYSTEMD
+# =============================================================================
+# Pour appliquer cette configuration :
+# sudo systemctl edit kvm-backup-manager
+# Ajoutez dans [Service] :
+
+[Service]
+Environment=BACKUP_DIR=/backup/kvm
+Environment=SCRIPT_PATH=/opt/backup/full_pullbackup_kvm.sh
+Environment=LOG_FILE=/var/log/kvm_backup.log
+Environment=WEB_PORT=8080
+Environment=DEBUG=false
+
+# =============================================================================
+# TÂCHES CRON RECOMMANDÉES
+# =============================================================================
+# sudo crontab -u backup -e
+
+# Sauvegarde complète quotidienne à 2h
+0 2 * * * /opt/backup/full_pullbackup_kvm.sh >> /var/log/kvm_backup.log 2>&1
+
+# Sauvegarde incrémentale toutes les 6h
+0 */6 * * * /opt/backup/full_pullbackup_kvm.sh incremental >> /var/log/kvm_backup.log 2>&1
+
+# Nettoyage hebdomadaire (fichiers > 30 jours)
+30 4 * * 0 find /backup/kvm -name "*.qcow2" -mtime +30 -delete >> /var/log/kvm_backup.log 2>&1
+
+# Vérification espace disque quotidienne
+0 1 * * * df -h /backup/kvm >> /var/log/kvm_backup.log 2>&1
+
+# =============================================================================
+# CONFIGURATION FIREWALL
+# =============================================================================
+
+# Ubuntu/Debian (ufw)
+# sudo ufw allow 8080/tcp comment "KVM Backup Manager"
+
+# CentOS/RHEL (firewalld)
+# sudo firewall-cmd --permanent --add-port=8080/tcp
+# sudo firewall-cmd --reload
+
+# iptables direct
+# sudo iptables -A INPUT -p tcp --dport 8080 -j ACCEPT
+
+# =============================================================================
+# VARIABLES D'ENVIRONNEMENT OPTIONNELLES
+# =============================================================================
+
+# Timeout pour les commandes virsh (secondes)
+VIRSH_TIMEOUT="10"
+
+# Nombre maximum de lignes de log à afficher
+MAX_LOG_LINES="100"
+
+# Taille maximum des fichiers de log avant rotation (Mo)
+MAX_LOG_SIZE="50"
+
+# Intervalle de rafraîchissement automatique (secondes)
+AUTO_REFRESH_INTERVAL="60"
+
+# =============================================================================
+# MONITORING ET ALERTES
+# =============================================================================
+
+# Email pour les alertes (optionnel)
+ALERT_EMAIL="admin@example.com"
+
+# Seuil d'espace disque pour alerte (pourcentage)
+DISK_ALERT_THRESHOLD="90"
+
+# Webhook pour notifications (optionnel)
+WEBHOOK_URL="https://hooks.slack.com/services/..."
+
+# =============================================================================
+# SÉCURITÉ
+# =============================================================================
+
+# Restriction d'accès par IP (optionnel)
+# ALLOWED_IPS="192.168.1.0/24,10.0.0.0/8"
+
+# Token d'authentification API (optionnel)
+# API_TOKEN="votre-token-secret"
+
+# HTTPS (optionnel - nécessite certificats)
+# SSL_CERT="/path/to/cert.pem"
+# SSL_KEY="/path/to/key.pem"

@@ -1,0 +1,35 @@
+# =============================================================================
+# CONFIGURATION CRON POUR SAUVEGARDES KVM
+# =============================================================================
+# 
+# À ajouter avec : crontab -e
+# Ou pour l'utilisateur backup : crontab -u backup -e
+#
+
+# Sauvegarde quotidienne complète à 2h du matin
+0 2 * * * /opt/backup/full_pullbackup_kvm.sh >> /var/log/kvm_backup.log 2>&1
+
+# Sauvegarde incrémentale toutes les 6 heures
+0 */6 * * * /opt/backup/full_pullbackup_kvm.sh incremental >> /var/log/kvm_backup.log 2>&1
+
+# Nettoyage des anciennes sauvegardes (>30 jours) chaque dimanche à 4h30
+30 4 * * 0 find /backup/kvm -name "*.qcow2" -mtime +30 -delete >> /var/log/kvm_backup.log 2>&1
+
+# Vérification de l'espace disque chaque jour à 1h
+0 1 * * * df -h /backup/kvm | mail -s "Espace disque sauvegardes KVM" admin@example.com
+
+# Rotation des logs chaque semaine
+0 3 * * 1 logrotate -f /etc/logrotate.d/kvm-backup
+
+# =============================================================================
+# EXEMPLES D'EXPRESSIONS CRON
+# =============================================================================
+# 
+# Format : minute heure jour_mois mois jour_semaine commande
+#
+# */15 * * * *     # Toutes les 15 minutes
+# 0 */2 * * *      # Toutes les 2 heures
+# 0 9-17 * * 1-5   # Tous les jours ouvrés de 9h à 17h
+# 0 0 1 * *        # Le premier de chaque mois à minuit
+# 0 6 * * 1        # Tous les lundis à 6h
+#
