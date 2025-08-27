@@ -5,7 +5,7 @@
 [![Flask](https://img.shields.io/badge/flask-2.0+-green.svg)](https://flask.palletsprojects.com/)
 
 Interface web moderne pour la gestion et le monitoring des sauvegardes de machines virtuelles KVM.
-
+Par Authentik 
 ## 🎯 **Fonctionnalités**
 
 - 📊 **Dashboard en temps réel** - Monitoring des VMs et sauvegardes
@@ -44,7 +44,7 @@ Interface web moderne pour la gestion et le monitoring des sauvegardes de machin
 
 ```bash
 # 1. Cloner le projet
-git clone https://github.com/votre-utilisateur/kvm-backup-manager.git
+git clone https://github.com/fabiansulu/kvm-backup-manager.git
 cd kvm-backup-manager
 
 # 2. Installation automatique
@@ -263,9 +263,9 @@ Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de 
 
 ## 🆘 **Support**
 
-- 📧 **Issues** : [GitHub Issues](https://github.com/votre-utilisateur/kvm-backup-manager/issues)
-- 📖 **Documentation** : [Wiki](https://github.com/votre-utilisateur/kvm-backup-manager/wiki)
-- 💬 **Discussions** : [GitHub Discussions](https://github.com/votre-utilisateur/kvm-backup-manager/discussions)
+- 📧 **Issues** : [GitHub Issues](https://github.com/fabiansulu/kvm-backup-manager/issues)
+- 📖 **Documentation** : [Wiki](https://github.com/fabiansulu/kvm-backup-manager/wiki)
+- 💬 **Discussions** : [GitHub Discussions](https://github.com/fabiansulu/kvm-backup-manager/discussions)
 
 ## 🏆 **Environnements testés**
 
